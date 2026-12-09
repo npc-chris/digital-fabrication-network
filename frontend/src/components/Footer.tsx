@@ -6,6 +6,7 @@ import Logo from '@/components/Logo';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const headwayUrl = (process.env.NEXT_PUBLIC_HEADWAY_URL || '').trim();
 
   return (
     <footer className="w-full border-t border-slate-200 bg-[#f7f9fb] text-[#191c1e]">
@@ -67,6 +68,24 @@ export default function Footer() {
                     <span>Field Notes</span>
                     <ArrowUpRight size={12} weight="bold" className="text-slate-400" />
                   </Link>
+                </li>
+                <li>
+                  {headwayUrl ? (
+                    <a
+                      href={headwayUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 transition-colors hover:text-[#006098]"
+                    >
+                      <span>Changelog</span>
+                      <ArrowUpRight size={12} weight="bold" className="text-slate-400" />
+                    </a>
+                  ) : (
+                    <Link href="/changelog" className="inline-flex items-center gap-1 transition-colors hover:text-[#006098]">
+                      <span>Changelog</span>
+                      <ArrowUpRight size={12} weight="bold" className="text-slate-400" />
+                    </Link>
+                  )}
                 </li>
               </ul>
             </div>

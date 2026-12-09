@@ -6,6 +6,7 @@ import { List, X } from '@phosphor-icons/react';
 
 import Logo from '@/components/Logo';
 import UserDropdown from '@/components/UserDropdown';
+import { HeadwayChangelogButton } from '@/components/HeadwayWidget';
 import { verifySession } from '@/lib/auth';
 
 type LandingNavUser = {
@@ -99,6 +100,7 @@ export default function LandingNavbar({ active = null, fixed = true }: LandingNa
         </nav>
 
         <div className="hidden items-center gap-2 sm:gap-3 md:flex">
+          <HeadwayChangelogButton />
           {user ? (
             <>
               {user.role === 'admin' || user.role === 'platform_manager' ? (
@@ -175,6 +177,9 @@ export default function LandingNavbar({ active = null, fixed = true }: LandingNa
                 </Link>
               );
             })}
+            <div className="pt-1">
+              <HeadwayChangelogButton className="w-full justify-start rounded-xl px-3.5 py-2.5 text-sm font-semibold" />
+            </div>
           </nav>
 
           <div className="mt-4 border-t border-slate-200 pt-4">
