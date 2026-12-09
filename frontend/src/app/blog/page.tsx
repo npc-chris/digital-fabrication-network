@@ -4,7 +4,7 @@ import { ArrowUpRight, ArrowRight, Calendar, Clock, PaperPlaneRight } from '@pho
 
 import LandingNavbar from '@/components/LandingNavbar';
 import Footer from '@/components/Footer';
-import { getHygraphPosts, type HygraphPost } from '@/lib/hygraph';
+import { getStrapiPosts } from '@/lib/strapi';
 
 export const metadata: Metadata = {
   title: 'Blog & Field Notes • Digital Fabrication Network',
@@ -115,7 +115,7 @@ function VisualCard({
 }
 
 export default async function BlogPage() {
-  const posts = await getHygraphPosts();
+  const posts = await getStrapiPosts();
 
   const featured = posts[0];
   const secondary = posts[1];

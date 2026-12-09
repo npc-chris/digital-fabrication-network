@@ -11,7 +11,7 @@ import DOMPurify from 'isomorphic-dompurify';
 
 import LandingNavbar from '@/components/LandingNavbar';
 import Footer from '@/components/Footer';
-import { getHygraphPostBySlug, getHygraphPosts, type HygraphPost } from '@/lib/hygraph';
+import { getStrapiPostBySlug, getStrapiPosts, type BlogPost } from '@/lib/strapi';
 
 type BlogArticlePageProps = {
   params: Promise<{
@@ -19,8 +19,8 @@ type BlogArticlePageProps = {
   }>;
 };
 
-async function resolvePost(slug: string): Promise<HygraphPost | null> {
-  return await getHygraphPostBySlug(slug);
+async function resolvePost(slug: string): Promise<BlogPost | null> {
+  return await getStrapiPostBySlug(slug);
 }
 
 export async function generateMetadata({
@@ -55,7 +55,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   }
 
   // Get other authentic published posts for recommendations
-  const allPosts = await getHygraphPosts();
+  const allPosts = await getStrapiPosts();
   const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
 
   // Sanitize CMS HTML to prevent XSS vulnerabilities
@@ -161,7 +161,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           </div>
         </article>
 
-        {/* Related Posts Recommendation - only authentic Hygraph posts */}
+        {/* Related Posts Recommendation - only authentic CMS posts */}
         {relatedPosts.length > 0 ? (
           <section className="border-t border-slate-200 bg-white py-16">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

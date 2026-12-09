@@ -18,11 +18,11 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'media.graphassets.com',
+        hostname: '**.strapiapp.com',
       },
       {
-        protocol: 'https',
-        hostname: '**.graphassets.com',
+        protocol: 'http',
+        hostname: '127.0.0.1',
       },
       {
         protocol: 'https',
