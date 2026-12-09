@@ -32,6 +32,10 @@ const nextConfig = {
         protocol: 'https',
         hostname: '**.onrender.com',
       },
+      {
+        protocol: 'https',
+        hostname: '**.run.app',
+      },
     ],
   },
   env: {
