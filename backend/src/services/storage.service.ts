@@ -1,6 +1,7 @@
 import { S3Client, PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 
 const USE_S3 = process.env.USE_S3 === 'true' || (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY);
@@ -8,7 +9,9 @@ const USE_S3 = process.env.USE_S3 === 'true' || (process.env.AWS_ACCESS_KEY_ID &
 const BUCKET_NAME = process.env.AWS_S3_BUCKET || 'dfn-uploads';
 const AWS_ENDPOINT = process.env.AWS_ENDPOINT;
 const AWS_FORCE_PATH_STYLE = process.env.AWS_FORCE_PATH_STYLE === 'true';
-const LOCAL_UPLOAD_DIR = process.env.LOCAL_UPLOAD_DIR || path.join(process.cwd(), 'uploads');
+const LOCAL_UPLOAD_DIR =
+  process.env.LOCAL_UPLOAD_DIR ||
+  (process.env.VERCEL ? path.join(os.tmpdir(), 'dfn-uploads') : path.join(process.cwd(), 'uploads'));
 const BASE_URL = process.env.BASE_URL || '';
 
 const s3Client = USE_S3 ? new S3Client({
@@ -21,9 +24,13 @@ const s3Client = USE_S3 ? new S3Client({
   forcePathStyle: AWS_FORCE_PATH_STYLE,
 }) : null;
 
-// Ensure local uploads directory exists
+// Ensure local uploads directory exists (safe on read-only serverless filesystems)
 if (!USE_S3 && !fs.existsSync(LOCAL_UPLOAD_DIR)) {
-  fs.mkdirSync(LOCAL_UPLOAD_DIR, { recursive: true });
+  try {
+    fs.mkdirSync(LOCAL_UPLOAD_DIR, { recursive: true });
+  } catch {
+    // Ignore read-only filesystem errors when running serverless
+  }
 }
 
 export class StorageService {
@@ -53,7 +60,6 @@ export class StorageService {
 
     await s3Client!.send(command);
 
-    // Return the file URL
     return this.getS3Url(key);
   }
 

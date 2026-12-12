@@ -36,6 +36,10 @@ const nextConfig = {
         protocol: 'https',
         hostname: '**.run.app',
       },
+      {
+        protocol: 'https',
+        hostname: '**.hf.space',
+      },
     ],
   },
   env: {
